@@ -26,7 +26,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
-import sun.reflect.generics.reflectiveObjects.NotImplementedException;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -96,7 +95,7 @@ public class KubernetesMemberProvider extends AbstractMemberProvider {
             streamProvider = new TokenStreamProvider(saToken, caCertFile);
         } else {
             // TODO: implement CertificateStreamProvider
-            throw new NotImplementedException();
+            throw new UnsupportedOperationException("CertificateStreamProvider is not yet implemented");
         }
 
         String ver = getEnv(ENV_PREFIX + "API_VERSION");
